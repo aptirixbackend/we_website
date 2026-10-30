@@ -1,49 +1,43 @@
 import Link from "next/link";
 import Image from "next/image";
+import { CONTACT, SERVICES } from "../lib/site";
 
 export default function Footer() {
   return (
-    <footer className="site sec-dark">
+    <footer className="site dark">
       <div className="wrap">
-        <div className="footcols">
-          <div className="fabout">
+        <div className="foot-cols">
+          <div className="foot-about">
             <Link href="/" className="logo">
-              <Image src="/logo.png" alt="LazyRabbit" width={30} height={30} className="mark-img" />
+              <Image src="/logo.png" alt="" width={30} height={30} />
               <span>LazyRabbit</span>
             </Link>
-            <p>AI voice agents, chatbots and automations that quietly run the busywork — so your team can focus on the work that matters.</p>
+            <p>AI voice agents, chatbots and automations that quietly run the busywork, so your team can focus on the work that matters.</p>
           </div>
-          <div className="fcol">
-            <h5>Services</h5>
-            <a href="https://callagent.lazyrabbit.in">AI Voice Agents</a>
-            <Link href="/chatbot">AI Chatbots</Link>
-            <Link href="/business-automation">Business Automation</Link>
-            <Link href="/web-development">Web Development</Link>
-            <Link href="/app-development">App Development</Link>
+          <div className="foot-col">
+            <h3>Services</h3>
+            {SERVICES.map((s) => ("ext" in s ? <a key={s.href} href={s.href}>{s.label}</a> : <Link key={s.href} href={s.href}>{s.label}</Link>))}
           </div>
-          <div className="fcol">
-            <h5>Company</h5>
+          <div className="foot-col">
+            <h3>Company</h3>
             <Link href="/about">About</Link>
+            <Link href="/#work">Our work</Link>
+            <Link href="/#how">How we work</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/#services">Services</Link>
-            <Link href="/#process">How it works</Link>
           </div>
-          <div className="fcol">
-            <h5>Get in touch</h5>
-            <a href="mailto:info@lazyrabbit.in">info@lazyrabbit.in</a>
-            <a href="tel:+919094770827">+91 90947 70827</a>
-            <span style={{ color: "var(--dark-muted)", fontSize: 14, display: "block", paddingTop: 6, lineHeight: 1.5 }}>
-              715-A, 7th Floor, Spencer Plaza,<br />Mount Road (Anna Salai), Chennai – 600002
-            </span>
+          <div className="foot-col">
+            <h3>Get in touch</h3>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
+            <address>{CONTACT.address}</address>
           </div>
         </div>
-        <div className="row">
-          <div className="muted-d">© 2026 LazyRabbit · We automate. You elevate.</div>
-          <div className="muted-d" style={{ display: "flex", gap: 8 }}>
-            <Link href="/privacy" style={{ color: "inherit" }}>Privacy</Link>
-            <span>·</span>
-            <Link href="/terms" style={{ color: "inherit" }}>Terms</Link>
-          </div>
+        <div className="foot-row">
+          <span>© 2026 LazyRabbit. We automate. You elevate.</span>
+          <nav aria-label="Legal">
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </nav>
         </div>
       </div>
     </footer>

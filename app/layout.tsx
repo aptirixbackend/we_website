@@ -5,8 +5,14 @@ import SiteMotion from "./components/SiteMotion";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
-import DemoPopup from "./components/DemoPopup";
 import WelcomeBack from "./components/WelcomeBack";
+
+// Runs before first paint: "js" means scripts run, "motion" means scroll motion is on (no reduced-motion
+// preference). If the motion layer hasn't started after 4s (blocked or failed script), motion is switched
+// off again so nothing waiting to animate in stays hidden.
+const MOTION_BOOT = `(function(){var d=document.documentElement;d.classList.add("js");
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.classList.add("motion");
+setTimeout(function(){if(!window.__lrMotion){d.classList.remove("motion");d.classList.add("motion-failed")}},4000)})();`;
 
 const SITE_URL = "https://lazyrabbit.in";
 
@@ -171,21 +177,22 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
+    <html lang="en" className={`${inter.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SiteMotion>
-          <div className="progress" />
           <Nav />
           {children}
           <Footer />
         </SiteMotion>
         <Analytics />
         <WelcomeBack />
-        <DemoPopup />
       </body>
     </html>
   );

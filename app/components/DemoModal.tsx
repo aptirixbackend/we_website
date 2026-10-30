@@ -3,15 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PhoneCall, CheckCircle2, X } from "lucide-react";
-
-function normPhone(v: string): string {
-  const s = v.replace(/[^\d+]/g, "");
-  if (s.startsWith("+")) return s;
-  if (/^\d{10}$/.test(s)) return "+91" + s;
-  if (/^91\d{10}$/.test(s)) return "+" + s;
-  if (/^0\d{10}$/.test(s)) return "+91" + s.slice(1);
-  return s ? "+" + s : s;
-}
+import { normPhone } from "../lib/site";
 
 type State = "form" | "calling" | "called" | "saved" | "err";
 
@@ -91,7 +83,7 @@ export default function DemoModal({ open, onClose }: { open: boolean; onClose: (
               <input placeholder="Phone with country code, e.g. +91…" value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" autoFocus required />
               {state === "err" && <div className="m-msg err">{msg}</div>}
               <button className="btn btn-primary" disabled={state === "calling"} style={{ justifyContent: "center", height: 50 }}>
-                {state === "calling" ? "Starting the call…" : "Call me now →"}
+                {state === "calling" ? "Starting the call…" : "Call me now"}
               </button>
             </form>
             <button type="button" className="m-fine" onClick={onClose}

@@ -6,9 +6,11 @@ const BACKEND = process.env.CALL_BACKEND_URL || "https://call-agent-lazyrabbit-1
 // Script the website demo call uses. Override with CALL_DEMO_PROMPT_ID.
 const DEMO_PROMPT_ID = process.env.CALL_DEMO_PROMPT_ID || "lazlazyb77562";
 const DEMO_LANGUAGE = process.env.CALL_DEMO_LANGUAGE || "tamil";
+// Languages the call-agent backend accepts (call_agent api.py LANGUAGES); anything else uses the default.
+const LANGUAGES = new Set(["tamil", "hindi", "telugu", "malayalam", "kannada", "english"]);
 
 export async function POST(request: Request) {
-  let body: { to_number?: string; name?: string };
+  let body: { to_number?: string; name?: string; language?: string };
   try {
     body = await request.json();
   } catch {
@@ -51,7 +53,11 @@ export async function POST(request: Request) {
     const res = await fetch(`${BACKEND}/api/v1/call`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ to_number: toNumber, prompt_id: DEMO_PROMPT_ID, language: DEMO_LANGUAGE }),
+      body: JSON.stringify({
+        to_number: toNumber,
+        prompt_id: DEMO_PROMPT_ID,
+        language: LANGUAGES.has(body.language ?? "") ? body.language : DEMO_LANGUAGE,
+      }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {

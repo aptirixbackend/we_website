@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Target, Zap, Handshake } from "lucide-react";
 import PageHero from "../components/PageHero";
-import Stats from "../components/Stats";
-import Cta from "../components/Cta";
+import Stats from "../components/home/Stats";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -58,7 +57,6 @@ export default function Page() {
       </section>
 
       <Stats />
-      <Cta />
     </main>
   );
 }

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import PageHero from "./PageHero";
-import Cta from "./Cta";
 
 export type Service = {
   eyebrow: string;
@@ -52,8 +51,6 @@ export default function ServicePage({ s }: { s: Service }) {
           )}
         </div>
       </section>
-
-      <Cta />
     </main>
   );
 }

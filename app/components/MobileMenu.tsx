@@ -3,61 +3,52 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, PhoneCall, MessagesSquare, Workflow, Globe, Smartphone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import BookDemo from "./BookDemo";
-
-const SERVICES = [
-  { href: "https://callagent.lazyrabbit.in", Icon: PhoneCall, label: "AI Voice Agents", ext: true },
-  { href: "/chatbot", Icon: MessagesSquare, label: "AI Chatbots" },
-  { href: "/business-automation", Icon: Workflow, label: "Business Automation" },
-  { href: "/web-development", Icon: Globe, label: "Web Development" },
-  { href: "/app-development", Icon: Smartphone, label: "App Development" },
-];
+import ServiceIcon from "./ServiceIcon";
+import { SERVICES } from "../lib/site";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    if (open) window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [open]);
 
   const close = () => setOpen(false);
 
   return (
     <>
-      <button className="mobtn" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={22} /></button>
+      <button type="button" className="mobtn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={21} /></button>
       {open && (
-        <div className="mobile-menu">
+        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mm-head">
             <Link href="/" className="logo" onClick={close}>
-              <Image src="/logo.png" alt="LazyRabbit" width={28} height={28} className="mark-img" />
+              <Image src="/logo.png" alt="" width={28} height={28} />
               <span>LazyRabbit</span>
             </Link>
-            <button className="mm-close" aria-label="Close menu" onClick={close}><X size={20} /></button>
+            <button type="button" className="mobtn" style={{ display: "inline-flex", margin: 0 }} aria-label="Close menu" onClick={close} autoFocus><X size={20} /></button>
           </div>
-
-          <div className="mm-links">
+          <nav className="mm-links" aria-label="Main">
             <Link href="/" onClick={close}>Home</Link>
-
-            <div className="mm-section">Services</div>
-            <div className="mm-sub">
-              {SERVICES.map((s) =>
-                s.ext ? (
-                  <a key={s.href} href={s.href} onClick={close}><s.Icon className="mi" size={19} strokeWidth={1.75} />{s.label}</a>
-                ) : (
-                  <Link key={s.href} href={s.href} onClick={close}><s.Icon className="mi" size={19} strokeWidth={1.75} />{s.label}</Link>
-                )
-              )}
-            </div>
-
+            <Link href="/#work" onClick={close}>Work</Link>
             <Link href="/about" onClick={close}>About</Link>
             <Link href="/contact" onClick={close}>Contact</Link>
+          </nav>
+          <p className="mm-section">Services</p>
+          <div className="mm-sub">
+            {SERVICES.map((s) =>
+              "ext" in s ? (
+                <a key={s.href} href={s.href} onClick={close}><ServiceIcon name={s.key} size={19} className="mi" />{s.label}</a>
+              ) : (
+                <Link key={s.href} href={s.href} onClick={close}><ServiceIcon name={s.key} size={19} className="mi" />{s.label}</Link>
+              )
+            )}
           </div>
-
-          <div className="mm-cta">
-            <BookDemo className="btn btn-primary" label="Book a demo →" />
-          </div>
+          <div className="mm-cta"><BookDemo className="btn btn-primary btn-lg" label="Book a free demo" /></div>
         </div>
       )}
     </>

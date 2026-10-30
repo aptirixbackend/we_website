@@ -1,21 +1,25 @@
-import Hero from "./components/Hero";
-import Problem from "./components/Problem";
-import Shift from "./components/Shift";
-import Services from "./components/Services";
-import Stats from "./components/Stats";
-import Process from "./components/Process";
-import Cta from "./components/Cta";
+import Hero from "./components/home/Hero";
+import Bento from "./components/home/Bento";
+import UseCases from "./components/home/UseCases";
+import Process from "./components/home/Process";
+import Demo from "./components/home/Demo";
+import Work from "./components/home/Work";
+import Stats from "./components/home/Stats";
+import Faq from "./components/home/Faq";
+import FinalCta from "./components/home/FinalCta";
 
 export default function Page() {
   return (
-    <main>
+    <main id="main">
       <Hero />
-      <Problem />
-      <Shift />
-      <Services />
-      <Stats />
+      <Bento />
+      <UseCases />
       <Process />
-      <Cta />
+      <Demo />
+      <Work />
+      <Stats />
+      <Faq />
+      <FinalCta />
     </main>
   );
 }

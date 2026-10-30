@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 export default function PageHero({
-  eyebrow, title, sub, primary = "Book a free demo →", primaryHref = "/contact",
+  eyebrow, title, sub, primary = "Book a free demo", primaryHref = "/contact",
   secondary = "All services", secondaryHref = "/#services",
 }: {
   eyebrow: string; title: ReactNode; sub: string;
@@ -10,9 +10,7 @@ export default function PageHero({
 }) {
   return (
     <section className="page-hero sec-dark">
-      <div className="glow" />
-      <div className="grid-bg" style={{ opacity: 0.35 }} />
-      <div className="wrap" style={{ position: "relative", zIndex: 2 }}>
+      <div className="wrap">
         <span className="eyebrow reveal">{eyebrow}</span>
         <h1 className="reveal">{title}</h1>
         <p className="sub reveal">{sub}</p>

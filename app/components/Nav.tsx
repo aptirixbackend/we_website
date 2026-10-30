@@ -1,47 +1,44 @@
 import Link from "next/link";
 import Image from "next/image";
-import { PhoneCall, MessagesSquare, Workflow, Globe, Smartphone } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import BookDemo from "./BookDemo";
 import MobileMenu from "./MobileMenu";
-
-const VOICE_AGENT_URL = "https://callagent.lazyrabbit.in";
-
-const SERVICES = [
-  { href: VOICE_AGENT_URL, Icon: PhoneCall, label: "AI Voice Agents", ext: true },
-  { href: "/chatbot", Icon: MessagesSquare, label: "AI Chatbots" },
-  { href: "/business-automation", Icon: Workflow, label: "Business Automation" },
-  { href: "/web-development", Icon: Globe, label: "Web Development" },
-  { href: "/app-development", Icon: Smartphone, label: "App Development" },
-];
+import ServiceIcon from "./ServiceIcon";
+import { SERVICES } from "../lib/site";
 
 export default function Nav() {
   return (
-    <nav className="site">
-      <div className="bar">
-        <Link href="/" className="logo">
-          <Image src="/logo.png" alt="LazyRabbit" width={30} height={30} className="mark-img" priority />
+    <header className="nav">
+      <div className="nav-bar">
+        <Link href="/" className="logo" aria-label="LazyRabbit home">
+          <Image src="/logo.png" alt="" width={30} height={30} priority />
           <span>LazyRabbit</span>
         </Link>
-        <div className="navlinks">
-          <Link href="/">Home</Link>
-          <div className="has-menu">
-            <span className="menutrigger">Services ▾</span>
-            <div className="menu">
-              {SERVICES.map((s) =>
-                s.ext ? (
-                  <a key={s.href} href={s.href}><s.Icon className="mi" size={18} strokeWidth={1.75} />{s.label}</a>
-                ) : (
-                  <Link key={s.href} href={s.href}><s.Icon className="mi" size={18} strokeWidth={1.75} />{s.label}</Link>
-                )
-              )}
+        <nav className="nav-links" aria-label="Main">
+          <div className="nav-menu">
+            <button type="button" aria-haspopup="true">Services <ChevronDown size={15} strokeWidth={2} aria-hidden /></button>
+            <div className="nav-menu-panel">
+              <ul>
+                {SERVICES.map((s) => {
+                  const inner = (
+                    <>
+                      <span className="mi"><ServiceIcon name={s.key} size={18} /></span>
+                      <b>{s.label}</b>
+                      <small>{s.note}</small>
+                    </>
+                  );
+                  return <li key={s.href}>{"ext" in s ? <a href={s.href}>{inner}</a> : <Link href={s.href}>{inner}</Link>}</li>;
+                })}
+              </ul>
             </div>
           </div>
+          <Link href="/#work">Work</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
-        </div>
-        <div className="nav-cta"><BookDemo className="btn btn-primary" label="Book a demo →" /></div>
+        </nav>
+        <div className="nav-cta"><BookDemo className="btn btn-primary btn-sm" label="Book a demo" /></div>
         <MobileMenu />
       </div>
-    </nav>
+    </header>
   );
 }

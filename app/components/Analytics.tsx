@@ -75,32 +75,30 @@ export default function Analytics() {
 }
 
 const S: Record<string, React.CSSProperties> = {
+  // A compact card in the corner, so it covers as little of the page as possible until answered.
   wrap: {
-    position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 300,
-    display: "flex", justifyContent: "center", padding: "0 18px 18px", pointerEvents: "none",
+    // bottom-right: the page's headings and text hang from the left margin
+    position: "fixed", right: 0, bottom: 0, zIndex: 300,
+    padding: "0 max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px))", pointerEvents: "none",
   },
   card: {
-    pointerEvents: "auto",
-    display: "flex", alignItems: "center", gap: 22, flexWrap: "wrap",
-    width: "min(880px, 100%)", padding: "16px 20px",
-    borderRadius: 16, border: "1px solid rgba(255,255,255,.12)",
-    background: "rgba(14,14,16,.92)",
-    backdropFilter: "blur(16px) saturate(1.4)", WebkitBackdropFilter: "blur(16px) saturate(1.4)",
-    boxShadow: "0 20px 50px rgba(0,0,0,.5)", color: "#f5f5f4",
+    pointerEvents: "auto", display: "grid", gap: 14,
+    width: "min(400px, calc(100vw - 32px))", padding: "18px 20px",
+    borderRadius: 16, background: "#141416", color: "#f5f5f4",
+    boxShadow: "0 20px 50px rgba(0,0,0,.45)", // taste-skill-ignore: it floats over the page
   },
-  text: { flex: "1 1 300px", minWidth: 0 },
-  title: { display: "block", fontSize: 15, fontWeight: 800, letterSpacing: "-.01em", marginBottom: 4 },
-  body: { color: "#a9a9b0", fontSize: 13.5, lineHeight: 1.55, margin: 0 },
-  link: { color: "#F93C02", textDecoration: "underline", textUnderlineOffset: 2 },
-  actions: { display: "flex", gap: 10, flexShrink: 0 },
+  text: { minWidth: 0 },
+  title: { display: "block", fontSize: 15, fontWeight: 700, marginBottom: 4 },
+  body: { color: "#a9a9b0", fontSize: 15, lineHeight: 1.5, margin: 0 },
+  link: { color: "#f5f5f4", textDecoration: "underline", textUnderlineOffset: 2 },
+  actions: { display: "flex", gap: 10 },
+  // Declining is as easy as accepting: same size, same weight.
   decline: {
-    height: 40, padding: "0 18px", borderRadius: 11, cursor: "pointer",
-    border: "1px solid rgba(255,255,255,.14)", background: "rgba(255,255,255,.05)",
-    color: "#fff", fontWeight: 600, fontSize: 14, font: "inherit",
+    flex: 1, minHeight: 44, padding: "0 18px", borderRadius: 999, cursor: "pointer", border: 0,
+    background: "#1c1c1f", color: "#f5f5f4", fontWeight: 600, fontSize: 15, fontFamily: "inherit",
   },
   accept: {
-    height: 40, padding: "0 22px", borderRadius: 11, cursor: "pointer", border: 0,
-    background: "linear-gradient(135deg,#F93C02,#d83303)", color: "#fff",
-    fontWeight: 700, fontSize: 14, boxShadow: "0 6px 20px rgba(249,60,2,.32)",
+    flex: 1, minHeight: 44, padding: "0 18px", borderRadius: 999, cursor: "pointer", border: 0,
+    background: "#F93C02", color: "#0a0a0b", fontWeight: 600, fontSize: 15, fontFamily: "inherit",
   },
 };
