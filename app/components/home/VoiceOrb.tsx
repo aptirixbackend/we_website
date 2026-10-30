@@ -112,11 +112,16 @@ export default function VoiceOrb({ onReady }: { onReady?: () => void }) {
     if (!el) return;
     let renderer: THREE.WebGLRenderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      // antialias off: MSAA costs a multisampled buffer and a resolve on every draw, and the orb is
+      // a soft shaded blob sitting inside its own glow — there is no hard edge for it to clean up.
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
     } catch {
       return; // no WebGL: the CSS orb behind stays
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    // 1.35, not 1.75: on a 2x display the stage is ~570px square, so 1.75 renders a deforming
+    // shader into a million pixels every frame while four backdrop-blurred cards composite on top
+    // of it. The orb is a soft blurred shape — the extra resolution is not visible, the cost is.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
     renderer.setClearColor(0x000000, 0);
     el.appendChild(renderer.domElement);
 
@@ -132,7 +137,15 @@ export default function VoiceOrb({ onReady }: { onReady?: () => void }) {
       uLight: { value: new THREE.Vector3(-0.6, 0.8, 0.9) },
     };
     const material = new THREE.ShaderMaterial({ uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT });
-    const geometry = new THREE.IcosahedronGeometry(1, 56);
+    // Detail 14, down from 56. The vertex shader calls field() three times per vertex — once for
+    // the position and twice more for the finite-difference normal — and each field() is two snoise
+    // calls, so every vertex costs six 3D simplex evaluations. At 56 that was ~195k vertices, about
+    // 1.2 million noise evaluations per frame; at 14 it is ~13.5k vertices, roughly a fourteenth of
+    // the work. The shape survives it because the displacement is low frequency (p * 0.95 and
+    // p * 1.9, so one to two humps across the whole sphere) — there was never any detail up there
+    // for the tessellation to carry, and the shading does not depend on it either: the normals come
+    // from the noise field analytically, not from the mesh.
+    const geometry = new THREE.IcosahedronGeometry(1, 14);
     const orb = new THREE.Mesh(geometry, material);
     scene.add(orb);
 
@@ -160,10 +173,15 @@ export default function VoiceOrb({ onReady }: { onReady?: () => void }) {
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const clock = new THREE.Clock();
-    let raf = 0, ready = false;
-    const frame = () => {
+    let raf = 0, ready = false, drawn = 0;
+    const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if ((!visible || document.hidden) && ready) return;
+      // ~30fps, not every frame. The blob deforms over whole seconds, so half the redraws are
+      // indistinguishable — and each one it skips is a full canvas repaint that the blurred cards
+      // sitting on top would otherwise have to re-sample.
+      if (ready && now - drawn < 32) return;
+      drawn = now;
       const t = still ? 2 : clock.getElapsedTime();
       // a speech-like envelope: syllables riding on slower phrases
       const talk = Math.abs(Math.sin(t * 3.3)) * (0.5 + 0.5 * Math.sin(t * 0.9 + 1.2));
@@ -177,7 +195,7 @@ export default function VoiceOrb({ onReady }: { onReady?: () => void }) {
       if (!ready) { ready = true; onReady?.(); }
       if (still) cancelAnimationFrame(raf);
     };
-    frame();
+    frame(performance.now());
 
     return () => {
       cancelAnimationFrame(raf);

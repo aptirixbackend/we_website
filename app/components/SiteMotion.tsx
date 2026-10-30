@@ -24,12 +24,26 @@ export default function SiteMotion({ children }: { children: React.ReactNode }) 
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
+    // Batched into a frame, not run per event. This used to measure the card and write two custom
+    // properties inside the pointermove handler itself — a forced synchronous layout on every
+    // event, and a gaming mouse reports hundreds of those a second, each one invalidating the
+    // layout the next one then has to rebuild. Now the event only records where the pointer is and
+    // the measuring happens once, in the frame that is about to paint anyway.
+    let hover: { card: HTMLElement; x: number; y: number } | null = null;
+    let spotQueued = false;
+    const flushSpot = () => {
+      spotQueued = false;
+      if (!hover) return;
+      const { card, x, y } = hover;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${x - r.left}px`);
+      card.style.setProperty("--my", `${y - r.top}px`);
+    };
     const onPointer = (e: PointerEvent) => {
       const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>(".card");
       if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      hover = { card, x: e.clientX, y: e.clientY };
+      if (!spotQueued) { spotQueued = true; requestAnimationFrame(flushSpot); }
     };
     document.addEventListener("pointermove", onPointer, { passive: true });
 
@@ -65,7 +79,31 @@ export default function SiteMotion({ children }: { children: React.ReactNode }) 
     if (!document.documentElement.classList.contains("motion")) return;
 
     const splits: SplitText[] = [];
+    const detach: (() => void)[] = [];
     const ctx = gsap.context(() => {
+      // Hero buttons lean toward the pointer as it crosses them — a few pixels, enough that the
+      // call to action feels approached rather than clicked. The lift is in here rather than left
+      // to .btn-primary:hover because this writes an inline transform, which that rule cannot beat;
+      // every other button on the site still gets its hover lift from CSS.
+      if (window.matchMedia("(pointer: fine)").matches) {
+        gsap.utils.toArray<HTMLElement>(".hero-ctas .btn").forEach((btn) => {
+          const toX = gsap.quickTo(btn, "x", { duration: 0.45, ease: "power3.out" });
+          const toY = gsap.quickTo(btn, "y", { duration: 0.45, ease: "power3.out" });
+          const move = (e: PointerEvent) => {
+            const r = btn.getBoundingClientRect();
+            toX(((e.clientX - r.left) / r.width - 0.5) * 14);
+            toY(((e.clientY - r.top) / r.height - 0.5) * 8 - 2);
+          };
+          const out = () => { toX(0); toY(0); };
+          btn.addEventListener("pointermove", move, { passive: true });
+          btn.addEventListener("pointerleave", out, { passive: true });
+          detach.push(() => {
+            btn.removeEventListener("pointermove", move);
+            btn.removeEventListener("pointerleave", out);
+          });
+        });
+      }
+
       // Section headings rise word by word from behind a mask.
       gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
         const split = SplitText.create(el, { type: "words", mask: "words", wordsClass: "sw" });
@@ -84,7 +122,7 @@ export default function SiteMotion({ children }: { children: React.ReactNode }) 
 
     const refresh = setTimeout(() => ScrollTrigger.refresh(), 150);
     document.fonts?.ready.then(() => ScrollTrigger.refresh()).catch(() => {});
-    return () => { clearTimeout(refresh); ctx.revert(); splits.forEach((s) => s.revert()); };
+    return () => { clearTimeout(refresh); detach.forEach((off) => off()); ctx.revert(); splits.forEach((s) => s.revert()); };
   }, [pathname]);
 
   return <>{children}</>;

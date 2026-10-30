@@ -156,7 +156,9 @@ section { position: relative; scroll-margin-top: 90px }
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 72px 72px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000, transparent 70%); mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000, transparent 70%)
 }
-.hero-bg::after { content: ""; position: absolute; width: 900px; height: 900px; right: -240px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 60, 2, .22), transparent 62%); filter: blur(20px) }
+/* No blur: the gradient already reaches transparent well inside the box, so the filter was
+   softening an edge that was not there, at the price of a 900px blurred texture. */
+.hero-bg::after { content: ""; position: absolute; width: 900px; height: 900px; right: -240px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 60, 2, .22), rgba(249, 60, 2, .08) 38%, transparent 64%) }
 .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 40px; align-items: center }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 26px }
 .hero-copy .h1 { font-size: clamp(2.6rem, 5vw, 4.4rem) }
@@ -170,13 +172,37 @@ section { position: relative; scroll-margin-top: 90px }
 
 /* hero visual: the voice orb with the live call around it */
 .hero-visual { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 600px; justify-self: center }
-.orb-glow { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(249, 60, 2, .5), rgba(249, 60, 2, .12) 45%, transparent 70%); filter: blur(30px); animation: breathe 4s ease-in-out infinite }
-.orb-fallback { position: absolute; inset: 24%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb08f, var(--accent-2) 30%, var(--accent) 60%, #7a1c00 100%); box-shadow: inset -20px -30px 60px rgba(0, 0, 0, .35) }
+/* One layer holds everything in the stage, so the arrival and the pointer lean move the whole thing
+   while .hero-visual itself is left free for the scroll drift. Two owners on one transform is how
+   you get a stage that fights itself. */
+.hero-layers { position: absolute; inset: 0 }
+/* The cards sit in their own group, above the orb and apart from it: the group is what the pointer
+   moves, so the canvas layer underneath is never re-composited by the parallax. will-change keeps
+   the four blurred cards on their own layers instead of re-promoting them on every drift. */
+.hero-cards { position: absolute; inset: 0; z-index: 2; will-change: transform }
+/* Same here — the extra stops carry the falloff the 30px blur used to, without the blurred layer
+   underneath a canvas that repaints. This one also had its opacity animated, so that texture was
+   being composited every frame. */
+.orb-glow { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(249, 60, 2, .5), rgba(249, 60, 2, .27) 30%, rgba(249, 60, 2, .1) 52%, transparent 76%) }
+/* What stands in for the orb until three.js has downloaded, built its geometry and compiled its
+   shader — around a second on a reload. It used to be a hard-edged, fully saturated sphere with an
+   inset shadow, which is a different object from the soft deforming blob that replaces it: on every
+   refresh you got a bright orange ball for a beat and then a visible pop as it swapped. Soft, blurred
+   and dimmer reads as the orb's glow arriving early instead, so the handover goes unnoticed. */
+.orb-fallback {
+  position: absolute; inset: 19%; border-radius: 50%; filter: blur(22px);
+  background: radial-gradient(circle at 42% 38%, rgba(255, 164, 124, .5), rgba(249, 60, 2, .4) 46%, rgba(122, 28, 0, .16) 74%, transparent 86%)
+}
 .orb-canvas { position: absolute; inset: 0 }
 .orb-canvas canvas { width: 100% !important; height: 100% !important; display: block }
-.orb-canvas.is-ready + .orb-fallback, .orb-fallback.is-hidden { opacity: 0; transition: opacity .6s ease }
-@keyframes breathe { 0%, 100% { transform: scale(.92); opacity: .85 } 50% { transform: scale(1.04); opacity: 1 } }
-.float { position: absolute; z-index: 2; border-radius: 16px; background: rgba(20, 20, 23, .72); border: 1px solid var(--line-2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 20px 50px -14px rgba(0, 0, 0, .7); font-size: 13px }
+.orb-canvas.is-ready + .orb-fallback, .orb-fallback.is-hidden { opacity: 0; transition: opacity .9s ease }
+/* No backdrop-filter on these four, unlike the glass elsewhere on the site. A backdrop blur has to
+   read back what is behind it, blur it and composite, every frame — and what is behind these is a
+   WebGL canvas that repaints continuously, while the cards themselves drift. Four of those held the
+   hero at about 20fps measured off a screen recording. The panels are near-opaque instead, which on
+   this dark ground costs a little see-through and buys the frame rate back. Restoring the blur is
+   one line, if the orb ever stops animating behind them. */
+.float { position: absolute; z-index: 2; border-radius: 16px; background: linear-gradient(180deg, rgba(27, 27, 31, .95), rgba(16, 16, 19, .95)); border: 1px solid var(--line-2); box-shadow: 0 20px 50px -14px rgba(0, 0, 0, .7); font-size: 13px }
 .float-call { left: -2%; top: 8%; width: 238px; padding: 14px }
 .float-call .row { display: flex; align-items: center; gap: 10px }
 .float-call .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(249, 60, 2, .16); color: var(--accent-2) }
@@ -196,27 +222,42 @@ section { position: relative; scroll-margin-top: 90px }
 .float-ok .ok { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(63, 178, 127, .16); color: #4fd39a }
 .float-ok b { display: block; color: #fff; font-weight: 650 }
 .float-ok small { color: var(--dark-muted); font-size: 12px }
+/* The card dims until the call reaches the booking. On its contents, not the card: GSAP pops the
+   card itself when the booking lands, and an inline opacity here would fight it. */
+.float-ok .ok, .float-ok b, .float-ok small { transition: opacity .5s ease }
+.float-ok.is-pending .ok { opacity: .4 }
+.float-ok.is-pending b, .float-ok.is-pending small { opacity: .6 }
 .float-lang { right: 6%; bottom: 6%; display: flex; gap: 6px; padding: 8px }
 .float-lang span { padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-weight: 600; font-size: 12px; color: #e4e4e7 }
 .float-lang span.on { background: rgba(249, 60, 2, .18); color: #ffb08f }
 @keyframes eq { 0%, 100% { transform: scaleY(.2) } 50% { transform: scaleY(1) } }
 @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
 @keyframes blink { 50% { opacity: 0 } }
-@keyframes bob { 0%, 100% { translate: 0 0 } 50% { translate: 0 -8px } }
-.motion .float { animation: float-in .9s var(--ease) both, bob 6s ease-in-out infinite }
-.motion .float-call { animation-delay: .5s, 1.4s } .motion .float-tx { animation-delay: .7s, 2.2s } .motion .float-ok { animation-delay: .9s, 3s } .motion .float-lang { animation-delay: 1.1s, 1.8s }
-@keyframes float-in { from { opacity: 0; transform: translateY(18px) scale(.96) } to { opacity: 1; transform: none } }
+/* The stage is a GSAP timeline now (HeroLive.tsx): the cards arrive in the order the call happens,
+   then each drifts on its own period and tilts to the pointer. Only the glow and the cards are
+   hidden until that timeline takes over — the orb itself is left alone so the right-hand side has
+   something in it from first paint instead of staying empty until hydration. .hero-layers carries
+   no entrance of its own either, which keeps its transform free for the pointer lean. */
+.motion .orb-glow, .motion .hero-visual .float { opacity: 0 }
+/* the hero's own eyebrow reads as a live status, so its dot breathes like the one on the transcript */
+.motion .hero .pill::before { animation: pulse 2.4s ease-in-out infinite }
 
-/* load sequence (CSS, so the headline paints without waiting for scripts) */
-@keyframes rise { from { opacity: 0; transform: translateY(40%) } to { opacity: 1; transform: none } }
+/* load sequence (CSS, so the headline paints without waiting for scripts)
+   Each line rises out from behind its own edge rather than sliding up as a block: the clip-path
+   does the masking, so it needs no wrapper element around the text and nothing here depends on a
+   script having loaded. The end state insets are negative so the gradient fill and the descenders
+   are not clipped once the line has settled. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(48%); clip-path: inset(0 0 100% 0) }
+  to { opacity: 1; transform: none; clip-path: inset(-35% -25% -30% -25%) }
+}
 @keyframes up { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
-.motion .hero-copy > * { animation: up .8s var(--ease) both }
+.motion .hero-copy > * { animation: up .85s var(--ease) both }
 .motion .hero-copy .h1 { animation: none }
-.motion .hero-copy .h1 .line { animation: rise .9s var(--ease) both }
-.motion .hero-copy .h1 .line:nth-child(2) { animation-delay: .08s }
-.motion .hero-copy > :nth-child(1) { animation-delay: .05s } .motion .hero-copy > :nth-child(3) { animation-delay: .25s }
-.motion .hero-copy > :nth-child(4) { animation-delay: .35s } .motion .hero-copy > :nth-child(5) { animation-delay: .45s }
-.motion .hero-visual { animation: up 1.1s var(--ease) .2s both }
+.motion .hero-copy .h1 .line { animation: rise 1.05s var(--ease) both }
+.motion .hero-copy .h1 .line:nth-child(2) { animation-delay: .13s }
+.motion .hero-copy > :nth-child(1) { animation-delay: .04s } .motion .hero-copy > :nth-child(3) { animation-delay: .34s }
+.motion .hero-copy > :nth-child(4) { animation-delay: .44s } .motion .hero-copy > :nth-child(5) { animation-delay: .54s }
 
 /* client marquee */
 .logos { position: relative; margin-top: clamp(64px, 9vw, 110px); padding: 28px 0 40px; border-top: 1px solid var(--line) }
