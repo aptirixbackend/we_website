@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import { servicePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -11,12 +14,15 @@ import BuildKinds from "./BuildKinds";
 import FinalCta from "../components/home/FinalCta";
 import { WORK } from "../lib/work";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "Websites and web apps built to be fast, found and good to look at: marketing sites, online stores, portfolios and CMS-backed sites, with motion that earns its place.";
+
+export const metadata: Metadata = pageMeta({
   title: "Web Development",
-  description:
-    "Websites and web apps built to be fast, found and good to look at: marketing sites, online stores, portfolios and CMS-backed sites, with motion that earns its place.",
-  alternates: { canonical: "/web-development" },
-};
+  description: DESCRIPTION,
+  path: "/web-development",
+  social: "Websites and web apps built to be fast and found",
+});
 
 /* The web page leads with the work, because websites are the one thing a visitor can judge for
    themselves. Deliberately a different shape from /business-automation: a browser-framed gallery
@@ -37,6 +43,7 @@ const SPEC = [
 export default function Page() {
   return (
     <main>
+      <JsonLd data={servicePage({ name: "Web Development", description: DESCRIPTION, path: "/web-development", serviceType: "Web development" })} />
       <WebHero />
 
       <SiteScroll />

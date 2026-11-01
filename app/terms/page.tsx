@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import { simplePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import Link from "next/link";
 import { LegalShell, H } from "../components/Legal";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — LazyRabbit",
-  description:
-    "The terms that govern your use of LazyRabbit’s AI voice-calling and messaging platform.",
-};
+const DESCRIPTION =
+  "The terms that govern your use of LazyRabbit’s AI voice-calling and messaging platform.";
+
+// The title no longer carries "— LazyRabbit" by hand: the root template appends "| LazyRabbit",
+// so it read twice. The canonical was missing entirely and fell back to the homepage.
+export const metadata: Metadata = pageMeta({
+  title: "Terms of Service",
+  description: DESCRIPTION,
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
+    <>
+    <JsonLd data={simplePage({ type: "WebPage", name: "Terms of Service", description: DESCRIPTION, path: "/terms" })} />
     <LegalShell title="Terms of Service" updated="23 June 2026">
       <p>
         These terms govern your use of LazyRabbit’s AI voice-calling and messaging platform (“the Service”). By
@@ -90,5 +100,6 @@ export default function TermsPage() {
         See also our <Link href="/privacy">Privacy Policy</Link>.
       </p>
     </LegalShell>
+    </>
   );
 }

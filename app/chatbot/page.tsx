@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import { servicePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import {
   MessageCircle, Globe, AtSign, MessagesSquare, Smartphone,
   FileSpreadsheet, FileText, ShoppingBag, History, X, Check,
@@ -8,12 +11,15 @@ import ChatHero from "./ChatHero";
 import ChatPlay from "./ChatPlay";
 import CountUp from "../components/CountUp";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "AI chatbots that answer from your own prices, policies and catalogue — on WhatsApp, your website and social — and hand over to a human the moment it matters.";
+
+export const metadata: Metadata = pageMeta({
   title: "AI Chatbots",
-  description:
-    "AI chatbots that answer from your own prices, policies and catalogue — on WhatsApp, your website and social — and hand over to a human the moment it matters.",
-  alternates: { canonical: "/chatbot" },
-};
+  description: DESCRIPTION,
+  path: "/chatbot",
+  social: "AI chatbots that answer from your own prices and policies",
+});
 
 const CHANNELS = [
   { Icon: MessageCircle, h: "WhatsApp" },
@@ -75,6 +81,7 @@ const ROWS = [
 export default function Page() {
   return (
     <main>
+      <JsonLd data={servicePage({ name: "AI Chatbots", description: DESCRIPTION, path: "/chatbot", serviceType: "AI chatbot development" })} />
       <ChatHero />
 
       <ChatPlay />

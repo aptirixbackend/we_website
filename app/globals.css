@@ -324,7 +324,10 @@ section { position: relative; scroll-margin-top: 90px }
   .float { transform-origin: center; font-size: 12px }
   /* on a phone the orb keeps two cards: the call, and what is being said */
   .float-call { left: 0; top: 4%; width: 196px; padding: 11px }
-  .float-tx { right: 0; top: auto; bottom: 4%; width: 230px; padding: 11px }
+  /* left:auto matters — the base rule sets left:-16%, and an absolutely positioned box with a
+     width plus both offsets is over-constrained, so left wins and right:0 is ignored. Without it
+     the transcript hung 24px off the left edge of a 390px phone with its first characters cut. */
+  .float-tx { left: auto; right: 0; top: auto; bottom: 4%; width: 230px; padding: 11px }
   .float-ok, .float-lang { display: none }
   .node { font-size: 11px; padding: 6px 9px; gap: 5px }
   .node svg { display: none }

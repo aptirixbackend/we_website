@@ -2,18 +2,30 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import PageHero from "../components/PageHero";
+import JsonLd from "../components/JsonLd";
+import { collectionPage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import { WORK } from "../lib/work";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "Products we have shipped: Intelox, our white-labelled AI call agent platform for Australia, and the apps, platforms and websites we have built for teams across India.";
+
+export const metadata: Metadata = pageMeta({
   title: "Our work",
-  description:
-    "Products we have shipped: Intelox, our white-labelled AI call agent platform for Australia, and the apps, platforms and websites we have built for teams across India.",
-  alternates: { canonical: "/work" },
-};
+  description: DESCRIPTION,
+  path: "/work",
+  social: "The work LazyRabbit has shipped",
+});
 
 export default function Page() {
   return (
     <main>
+      {/* the nine shipped products as an ItemList, so the page reads as a catalogue and not
+          as nine unrelated headings */}
+      <JsonLd data={collectionPage({
+        name: "Our work", description: DESCRIPTION, path: "/work",
+        items: WORK.map((w) => ({ name: w.name, description: w.blurb || w.tag, url: w.href })),
+      })} />
       <PageHero
         eyebrow="Our work"
         title={<>Products we’ve <em className="serif it" style={{ color: "var(--accent)", fontWeight: 400 }}>shipped.</em></>}

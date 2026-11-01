@@ -1,3 +1,5 @@
+import JsonLd from "./components/JsonLd";
+import { faqPage } from "./lib/schema";
 import Hero from "./components/home/Hero";
 import Journey from "./components/home/Journey";
 import Bento from "./components/home/Bento";
@@ -12,6 +14,8 @@ import FinalCta from "./components/home/FinalCta";
 export default function Page() {
   return (
     <main id="main">
+      {/* the FAQ markup lives with the page that shows the answers, not in the layout */}
+      <JsonLd data={faqPage()} />
       <Hero />
       <Journey />
       <Bento />

@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
 import PageHero from "../components/PageHero";
 import ContactForm from "../components/ContactForm";
+import JsonLd from "../components/JsonLd";
+import { simplePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 
-export const metadata: Metadata = { title: "Contact" };
+// It had a title and nothing else, so it inherited the root description and — worse — the root
+// canonical, which told Google this page was a duplicate of the homepage.
+const DESCRIPTION =
+  "Talk to LazyRabbit about AI voice agents, chatbots and automation — email info@lazyrabbit.in, call +91 90947 70827, or book a free 20-minute demo.";
+
+export const metadata: Metadata = pageMeta({
+  title: "Contact",
+  description: DESCRIPTION,
+  path: "/contact",
+  social: "Talk to LazyRabbit",
+});
 
 const INFO = [
   { label: "Email us", value: "info@lazyrabbit.in" },
@@ -14,6 +27,7 @@ const INFO = [
 export default function Page() {
   return (
     <main>
+      <JsonLd data={simplePage({ type: "ContactPage", name: "Contact", description: DESCRIPTION, path: "/contact" })} />
       <PageHero
         eyebrow="Contact"
         title={<>Let’s put your busywork<br />on <em className="serif it" style={{ color: "var(--accent)", fontWeight: 400 }}>autopilot.</em></>}

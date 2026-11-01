@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import { servicePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Apple, Play, ArrowRight } from "lucide-react";
@@ -7,12 +10,16 @@ import AppAnatomy from "./AppAnatomy";
 import FinalCta from "../components/home/FinalCta";
 import { WORK } from "../lib/work";
 
-export const metadata: Metadata = {
+// Under 160 characters, because past that Google truncates mid-sentence in the result.
+const DESCRIPTION =
+  "iOS and Android apps from one codebase — stores, dating, finance, delivery, bookings — shipped to both stores with payments, notifications and support.";
+
+export const metadata: Metadata = pageMeta({
   title: "App Development",
-  description:
-    "iOS and Android apps built from one codebase: online stores, dating, banking and finance, food and grocery delivery, bookings — shipped to both stores, with payments, notifications and the release work that follows.",
-  alternates: { canonical: "/app-development" },
-};
+  description: DESCRIPTION,
+  path: "/app-development",
+  social: "iOS and Android apps, shipped to both stores",
+});
 
 /* The app page is built around apps we have actually put on both stores, and the part nobody
    mentions in a pitch: what happens after launch. A fourth shape again — the shipped apps as
@@ -32,6 +39,7 @@ const STEPS = [
 export default function Page() {
   return (
     <main>
+      <JsonLd data={servicePage({ name: "App Development", description: DESCRIPTION, path: "/app-development", serviceType: "Mobile app development" })} />
       <AppHero />
 
       <section className="sec-light band">

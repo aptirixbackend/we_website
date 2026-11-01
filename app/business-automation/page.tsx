@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "../components/JsonLd";
+import { servicePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import AutoHero from "./AutoHero";
@@ -6,12 +9,15 @@ import ProductDeck from "./ProductDeck";
 import GlueSpine from "./GlueSpine";
 import FinalCta from "../components/home/FinalCta";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "Our own products — LazyRabbit Connect, Export Connect, the LazyRabbit ERP and CRM, and Lead Rabbit — plus custom automation that wires your existing tools together.";
+
+export const metadata: Metadata = pageMeta({
   title: "Business Automation",
-  description:
-    "Our own products — LazyRabbit Connect, Export Connect, the LazyRabbit ERP and CRM, and Lead Rabbit — plus custom automation that wires your existing tools together.",
-  alternates: { canonical: "/business-automation" },
-};
+  description: DESCRIPTION,
+  path: "/business-automation",
+  social: "Business automation built on our own products",
+});
 
 /* Five products we build and run ourselves, then the custom glue work.
  *
@@ -24,6 +30,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
+      <JsonLd data={servicePage({ name: "Business Automation", description: DESCRIPTION, path: "/business-automation", serviceType: "Business process automation" })} />
       <AutoHero />
 
       <section className="sec-cream band">

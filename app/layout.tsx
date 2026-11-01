@@ -17,8 +17,14 @@ setTimeout(function(){if(!window.__lrMotion){d.classList.remove("motion");d.clas
 const SITE_URL = "https://lazyrabbit.in";
 
 // Structured data (JSON-LD) — rendered server-side so search engines and AI answer engines
-// (ChatGPT, Gemini, Perplexity, etc.) can read exactly what LazyRabbit is, where it operates,
-// which services it offers, and answers to common questions.
+// (ChatGPT, Gemini, Perplexity, etc.) can read exactly what LazyRabbit is, where it operates and
+// which services it offers.
+//
+// This is the site-wide half only. What each page IS — a service, the work index, the about page
+// — is declared by that page through app/lib/schema.ts. A FAQPage node used to sit in this graph,
+// which shipped four answers on all ten pages while none of them had those answers on screen;
+// FAQPage markup is only valid where a reader can see the answer, so it now ships on the home
+// page alone and is built from the accordion's own list.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -84,44 +90,6 @@ const jsonLd = {
         ],
       },
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_URL}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "What does LazyRabbit do?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "LazyRabbit is an AI automation agency in India. We build AI voice agents, AI chatbots, business automation, and web & mobile apps that handle repetitive work so teams can focus on higher-value tasks.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Where is LazyRabbit based?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "LazyRabbit is based at 715-A, 7th Floor, Spencer Plaza, Mount Road (Anna Salai), Chennai 600002, Tamil Nadu, India, and works with businesses across India and beyond.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What can a LazyRabbit AI voice agent do?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "LazyRabbit's AI voice agents make and answer phone calls in 74+ languages, including English, Hindi and the regional Indian languages — handling inbound support, outbound sales, lead qualification, appointment booking and follow-ups 24/7, and transferring to a human whenever needed.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do I get started with LazyRabbit?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Book a demo or contact the team at info@lazyrabbit.in or +91 90947 70827 to discuss your use case and get a tailored automation plan.",
-          },
-        },
-      ],
-    },
   ],
 };
 
@@ -161,14 +129,19 @@ export const metadata: Metadata = {
     title: "LazyRabbit — AI Automation Agency",
     description:
       "We build AI that works while you chill. AI voice agents, chatbots, automation, and web & app development.",
-    images: [{ url: "/logo.png", width: 1254, height: 1254, alt: "LazyRabbit" }],
+    // 1200x630, not the 1254-square logo: every network that honours summary_large_image was
+    // letterboxing a square and cropping the wordmark out of it.
+    images: [{
+      url: "/og.png", width: 1200, height: 630,
+      alt: "LazyRabbit — we automate, you elevate. AI voice agents, chatbots and business automation.",
+    }],
   },
   twitter: {
     card: "summary_large_image",
     title: "LazyRabbit — AI Automation Agency",
     description:
       "We build AI that works while you chill. AI voice agents, chatbots, automation, and web & app development.",
-    images: ["/logo.png"],
+    images: ["/og.png"],
   },
   robots: { index: true, follow: true },
 };

@@ -6,14 +6,21 @@ import Aim from "./Aim";
 import StudioClock from "./StudioClock";
 import Stats from "../components/home/Stats";
 import FinalCta from "../components/home/FinalCta";
+import JsonLd from "../components/JsonLd";
+import { simplePage } from "../lib/schema";
+import { pageMeta } from "../lib/seo";
 import { CONTACT } from "../lib/site";
 
-export const metadata: Metadata = {
+// Under 160 characters, because past that Google truncates mid-sentence in the result.
+const DESCRIPTION =
+  "LazyRabbit is a product studio in Chennai: AI voice agents, chatbots and business automation. Our own products, run across India and, as Intelox, Australia.";
+
+export const metadata: Metadata = pageMeta({
   title: "About",
-  description:
-    "LazyRabbit is a product studio in Chennai building AI voice agents, chatbots and business automation — our own products, run for teams across India and, as Intelox, in Australia.",
-  alternates: { canonical: "/about" },
-};
+  description: DESCRIPTION,
+  path: "/about",
+  social: "About LazyRabbit — a product studio in Chennai",
+});
 
 /* The page was the shared PageHero over a two-column block and a three-card feature grid — the
  * same template the service pages all carried before they were rebuilt one at a time, and the
@@ -62,6 +69,7 @@ const CREED = [
 export default function Page() {
   return (
     <main>
+      <JsonLd data={simplePage({ type: "AboutPage", name: "About", description: DESCRIPTION, path: "/about" })} />
       <AboutHero />
 
       <section className="sec-light band">
