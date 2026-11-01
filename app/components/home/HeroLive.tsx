@@ -1,12 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PhoneCall, Check } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const VoiceOrb = dynamic(() => import("./VoiceOrb"), { ssr: false });
+import Mascot from "./Mascot";
 
 // An example call, as the agent would handle it: a renter asking about a flat in Chennai.
 const SCRIPT = [
@@ -38,28 +36,8 @@ function useTick(ms: number, enabled: boolean) {
 
 export default function HeroLive() {
   const root = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-  const [orbOn, setOrbOn] = useState(false);
   const [moving, setMoving] = useState(false);
 
-  // The orb waits for the main thread to be free before it mounts. Downloading three.js, building
-  // the geometry and compiling the shader is a few hundred milliseconds of blocking work, and it
-  // used to land in the middle of the entrance — the cards were animating while the thread was busy
-  // doing that, which is the stutter you get on a refresh. The soft fallback glow holds its place
-  // until it is in, so nothing waits on it visually.
-  useEffect(() => {
-    const idle = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const start = () => setOrbOn(true);
-    if (idle.requestIdleCallback) {
-      const id = idle.requestIdleCallback(start, { timeout: 2000 });
-      return () => idle.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(start, 1400);
-    return () => window.clearTimeout(id);
-  }, []);
   useEffect(() => {
     const id = requestAnimationFrame(() => setMoving(document.documentElement.classList.contains("motion")));
     return () => cancelAnimationFrame(id);
@@ -72,7 +50,6 @@ export default function HeroLive() {
   const lines = SCRIPT.slice(0, Math.min(shown, SCRIPT.length)).slice(-3);
   const booked = shown >= SCRIPT.length;
   const time = 42 + seconds;
-  const onReady = useCallback(() => setReady(true), []);
 
   // ---- the stage: arrival, then four independent drifts, then it answers the pointer ----
   useIsoLayoutEffect(() => {
@@ -132,11 +109,10 @@ export default function HeroLive() {
       const hero = scope.closest(".hero") as HTMLElement | null;
       if (!hero) return;
 
-      // The pointer moves .hero-cards, never .hero-layers: .hero-layers holds the WebGL canvas, and
-      // transforming the element a canvas lives in makes the compositor push that whole texture
-      // again on every frame. The tilt is one transform on the group rather than four on the cards
-      // for the same reason — each card carries a backdrop blur, and a blur over a canvas that is
-      // already redrawing is the most expensive thing in the stage.
+      // The pointer moves .hero-cards, never .hero-layers: the mascot owns its own transform in
+      // there and answers the same pointer, and two owners on one element is how you get a stage
+      // that fights itself. The tilt is one transform on the group rather than four on the cards
+      // because each card carries a blur, and blurred layers are the expensive part of the stage.
       const groupX = gsap.quickTo(q(".hero-cards"), "x", { duration: 1, ease: "power2.out" });
       const groupY = gsap.quickTo(q(".hero-cards"), "y", { duration: 1, ease: "power2.out" });
       const groupRX = gsap.quickTo(q(".hero-cards"), "rotationX", { duration: 0.9, ease: "power2.out" });
@@ -183,8 +159,7 @@ export default function HeroLive() {
     <div className="hero-visual" ref={root} aria-hidden="true">
       <div className="hero-layers">
         <div className="orb-glow" />
-        {orbOn && <VoiceOrb onReady={onReady} />}
-        <div className={`orb-fallback${ready ? " is-hidden" : ""}`} />
+        <Mascot />
       </div>
 
       <div className="hero-cards">
@@ -217,7 +192,9 @@ export default function HeroLive() {
           <div><b>Site visit booked</b><small>Sat, 11:00 · added to your CRM</small></div>
         </div>
 
-        <div className="float float-lang"><span className="on">Tamil</span><span>Hindi</span><span>English</span><span>+3</span></div>
+        {/* the last chip is the total, not "three more": the figure is the claim, so it is the
+            thing to read rather than something to add up */}
+        <div className="float float-lang"><span className="on">Tamil</span><span>Hindi</span><span>English</span><span>74+</span></div>
       </div>
     </div>
   );

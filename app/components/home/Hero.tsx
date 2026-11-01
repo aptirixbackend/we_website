@@ -3,15 +3,17 @@ import { PhoneCall } from "lucide-react";
 import BookDemo from "../BookDemo";
 import HeroLive from "./HeroLive";
 
+// Intelox leads: it is our own platform, white-labelled for Australia, so it is the name that says
+// most about what we do. Kept in step with app/lib/work.ts, except Hero Motors, which is a client
+// without a case study on /work yet.
 const CLIENTS = [
+  { name: "Intelox" },
   { name: "MIM", icon: "/mim_icon.png" },
   { name: "Stranger Meet", icon: "/stranger_icon.jpg" },
   { name: "PYS", icon: "/pys_icon.png" },
-  { name: "Shivay Interior Decor" },
+  { name: "Hero Motors" },
   { name: "MLV Enterprises" },
   { name: "Green Access" },
-  { name: "ClinicCall AI" },
-  { name: "Placement Portal" },
 ];
 
 export default function Hero() {
@@ -21,14 +23,15 @@ export default function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="pill">Voice agents now speak 6 Indian languages</span>
+            <span className="pill">One connected system, first lead to final invoice</span>
+            {/* the motto is the headline: it is the brand's one line, so it leads the site */}
             <h1 className="h1" id="hero-title">
-              <span className="line grad">Your business,</span>
-              <span className="line accent-text">running itself.</span>
+              <span className="line grad">We automate.</span>
+              <span className="line accent-text">You elevate.</span>
             </h1>
             <p className="lead">
-              We design AI voice agents, chatbots, and automations that handle the repetitive work, 24/7,
-              for a fraction of the cost of hiring.
+              From finding your next customer to managing your entire business, LazyRabbit connects
+              the people, processes, applications and AI agents that make a business run smarter.
             </p>
             <div className="hero-ctas">
               <BookDemo className="btn btn-primary btn-lg" label="Book a free demo" />

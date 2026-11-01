@@ -1,4 +1,5 @@
 import Hero from "./components/home/Hero";
+import Journey from "./components/home/Journey";
 import Bento from "./components/home/Bento";
 import UseCases from "./components/home/UseCases";
 import Process from "./components/home/Process";
@@ -12,6 +13,7 @@ export default function Page() {
   return (
     <main id="main">
       <Hero />
+      <Journey />
       <Bento />
       <UseCases />
       <Process />

@@ -1,27 +1,65 @@
 import type { Metadata } from "next";
-import { Share2, FileBarChart, BellRing, FileText, Bot, TrendingUp } from "lucide-react";
-import ServicePage, { type Service } from "../components/ServicePage";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import AutoHero from "./AutoHero";
+import ProductDeck from "./ProductDeck";
+import GlueSpine from "./GlueSpine";
+import FinalCta from "../components/home/FinalCta";
 
-export const metadata: Metadata = { title: "Business Automation" };
-
-const s: Service = {
-  eyebrow: "Business Automation",
-  title: <>The busywork,<br /><em className="serif it" style={{ color: "var(--accent)", fontWeight: 400 }}>handled.</em></>,
-  sub: "The invisible glue behind a smooth-running business: data moving between your tools, reports writing themselves, approvals that just happen. No more copy-paste, no more “did anyone update the sheet?”",
-  pitch: <>We connect your tools so the work runs itself.</>,
-  features: [
-    { Icon: Share2, h: "Tools that talk", p: "We wire your apps together — CRM, sheets, billing, WhatsApp — so data flows without anyone lifting a finger." },
-    { Icon: FileBarChart, h: "Reports on autopilot", p: "Daily and weekly numbers assembled and delivered automatically, to the right people." },
-    { Icon: BellRing, h: "Approvals & alerts", p: "Requests routed, reminders sent, exceptions flagged — before they become problems." },
-    { Icon: FileText, h: "Docs & invoices", p: "Invoices, quotes and confirmations generated and sent the moment they’re needed." },
-    { Icon: Bot, h: "AI in the loop", p: "AI reads, summarises and decides on the messy steps a rules-engine can’t handle." },
-    { Icon: TrendingUp, h: "Scales with you", p: "Handle 10× the volume without hiring 10× the team." },
-  ],
-  uses: ["CRM & data sync", "Automated reporting", "Invoice & document flows", "Onboarding workflows", "Inventory & orders", "Alerts & escalations"],
-  img: "/business_1.png",
-  imgAlt: "Business automation",
+export const metadata: Metadata = {
+  title: "Business Automation",
+  description:
+    "Our own products — LazyRabbit Connect, Export Connect, the LazyRabbit ERP and CRM, and Lead Rabbit — plus custom automation that wires your existing tools together.",
+  alternates: { canonical: "/business-automation" },
 };
 
+/* Five products we build and run ourselves, then the custom glue work.
+ *
+ * This page used to be the shared ServicePage template, then the shared PageHero over a feature
+ * grid — the same shape as the other three service pages, and saying nothing about what we
+ * actually sell. The products are the business, so they get the page: a hero that clears a queue
+ * while you read it, the five products dealt as a sticky deck, and the custom work drawn as a
+ * line rather than listed as cards.
+ */
 export default function Page() {
-  return <ServicePage s={s} />;
+  return (
+    <main>
+      <AutoHero />
+
+      <section className="sec-cream band">
+        <div className="wrap">
+          <span className="eyebrow reveal">Our products</span>
+          <h2 className="kicker reveal" style={{ marginTop: 18, maxWidth: "20ch" }}>One ecosystem, in the order a business uses it.</h2>
+          <p className="lead muted-l reveal" style={{ marginTop: 20, maxWidth: "62ch" }}>
+            Not resold licences, and not six separate tools. Each of these started as a problem a
+            client of ours had, each is still maintained by the people who wrote it, and they are
+            laid out here the way the work actually flows — from finding a customer to getting
+            paid.
+          </p>
+        </div>
+        <div className="wrap">
+          <ProductDeck />
+        </div>
+      </section>
+
+      <section className="sec-light band">
+        <div className="wrap">
+          <span className="eyebrow reveal">Custom automation</span>
+          <h2 className="kicker reveal" style={{ marginTop: 18, maxWidth: "20ch" }}>And when the answer isn’t a product, it’s plumbing.</h2>
+          <p className="lead muted-l reveal" style={{ marginTop: 20, maxWidth: "62ch" }}>
+            Most businesses do not need new software. They need the software they already pay for
+            to stop needing a person in the middle.
+          </p>
+
+          <GlueSpine />
+
+          <div className="work-more" style={{ marginTop: 48 }}>
+            <Link className="btn btn-ghost" href="/work">See what we’ve shipped <ArrowRight size={17} strokeWidth={2.2} aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
+
+      <FinalCta />
+    </main>
+  );
 }

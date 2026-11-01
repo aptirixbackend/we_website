@@ -27,16 +27,16 @@ export default function Bento() {
       <div className="wrap">
         <div className="sec-head">
           <span className="pill" data-reveal>What we build</span>
-          <h2 className="h2 grad" id="svc-title" data-split>Four ways we take work off your plate.</h2>
-          <p className="lead" data-reveal>Each one is custom-built to your workflows and live in weeks, not months.</p>
+          <h2 className="h2 grad" id="svc-title" data-split>Four ways in. One connected system.</h2>
+          <p className="lead" data-reveal>Voice, chat, operations and the software underneath — built to work as one business, not four tools that need introducing to each other.</p>
         </div>
 
         <div className="bento" ref={ref}>
           {/* Voice agents */}
           <article className="card tile tile-voice" data-reveal>
             <span className="tile-ic"><PhoneCall size={20} strokeWidth={1.8} /></span>
-            <h3 className="h3">AI Voice Agents</h3>
-            <p>Human-sounding agents that make and take calls: booking, reminders, follow-ups and support, in your customer’s language, around the clock.</p>
+            <h3 className="h3">CallAgent — AI Voice Agents</h3>
+            <p>Human-sounding agents that make and take calls: qualifying leads, booking, reminders and support, in your customer’s language, around the clock.</p>
             <div className="tile-visual callui" aria-hidden="true">
               <div className="callui-left">
                 <div className="callui-who">
@@ -46,7 +46,7 @@ export default function Bento() {
                 <div className="wave-big">
                   {Array.from({ length: 34 }, (_, i) => <i key={i} style={{ animationDelay: `${-((i * 173) % 1300) / 1000}s` }} />)}
                 </div>
-                <div className="lang-chips"><span className="on">Tamil</span><span>Hindi</span><span>Telugu</span><span>Malayalam</span><span>Kannada</span><span>English</span></div>
+                <div className="lang-chips"><span className="on">Tamil</span><span>Hindi</span><span>Telugu</span><span>Malayalam</span><span>Kannada</span><span>English</span><span>74+</span></div>
               </div>
               <div className="callui-tx">
                 <p className="msg agent"><b>Agent</b>Vanakkam! This is Priya from Sunrise Dental. Shall I book your cleaning for Tuesday?</p>

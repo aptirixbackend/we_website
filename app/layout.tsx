@@ -109,7 +109,7 @@ const jsonLd = {
           name: "What can a LazyRabbit AI voice agent do?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "LazyRabbit's AI voice agents make and answer phone calls in English, Hindi and regional Indian languages — handling inbound support, outbound sales, lead qualification, appointment booking and follow-ups 24/7, and transferring to a human whenever needed.",
+            text: "LazyRabbit's AI voice agents make and answer phone calls in 74+ languages, including English, Hindi and the regional Indian languages — handling inbound support, outbound sales, lead qualification, appointment booking and follow-ups 24/7, and transferring to a human whenever needed.",
           },
         },
         {

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { PhoneCall, CheckCircle2, X } from "lucide-react";
+import { PhoneCall, CheckCircle2, X, Check } from "lucide-react";
+import CallWaves from "./CallWaves";
 import { normPhone } from "../lib/site";
 
 type State = "form" | "calling" | "called" | "saved" | "err";
@@ -59,6 +60,21 @@ export default function DemoModal({ open, onClose }: { open: boolean; onClose: (
       <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
         <button className="m-close" onClick={onClose} aria-label="Close"><X size={16} strokeWidth={2} /></button>
 
+        {/* The dialog says what is about to happen to your phone before it asks for the number. */}
+        <aside className="m-art" aria-hidden="true">
+          <CallWaves />
+          <div className="m-art-in">
+            <span className="m-ring"><PhoneCall size={23} strokeWidth={2} /></span>
+            <b>Your phone rings in about ten seconds.</b>
+            <ul>
+              <li><Check size={15} strokeWidth={2.6} />Speaks 74+ languages</li>
+              <li><Check size={15} strokeWidth={2.6} />Books, answers and follows up</li>
+              <li><Check size={15} strokeWidth={2.6} />One call, no signup</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div className="m-panel">
         {success ? (
           <div className="m-state">
             <div className="m-icon" style={{ margin: "0 auto 18px" }}>
@@ -92,6 +108,7 @@ export default function DemoModal({ open, onClose }: { open: boolean; onClose: (
             </button>
           </>
         )}
+        </div>
       </div>
     </div>,
     document.body,

@@ -4,7 +4,7 @@ import { CONTACT } from "../../lib/site";
 // Kept in step with the FAQ in the JSON-LD (layout.tsx): search engines want it visible on the page.
 const FAQ = [
   ["What does LazyRabbit do?", "We build AI voice agents, AI chatbots, business automation, and web and mobile apps that handle repetitive work, so your team can focus on higher-value tasks."],
-  ["Which languages do the AI agents speak?", "English, Tamil, Hindi, Telugu, Malayalam and Kannada, on calls and in chat."],
+  ["Which languages do the AI agents speak?", "74 and counting, on calls and in chat — English, Tamil, Hindi, Telugu, Malayalam and Kannada among them, including the half-English most people actually speak."],
   ["What happens when the AI can’t help?", "It transfers the call or chat to a person on your team whenever one is needed."],
   ["How long does it take to go live?", "Usually two to three weeks: a working prototype in the first, then launch on your number, website and tools."],
   ["Will it work with the tools we already use?", "Yes. We connect it to your phone line, WhatsApp, calendar, CRM and spreadsheets, so it works inside your existing workflow."],

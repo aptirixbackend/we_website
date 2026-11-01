@@ -1,27 +1,98 @@
 import type { Metadata } from "next";
-import { Smartphone, Layers, Palette, Sparkles, Plug, Rocket } from "lucide-react";
-import ServicePage, { type Service } from "../components/ServicePage";
+import Image from "next/image";
+import Link from "next/link";
+import { Apple, Play, ArrowRight } from "lucide-react";
+import AppHero from "./AppHero";
+import AppAnatomy from "./AppAnatomy";
+import FinalCta from "../components/home/FinalCta";
+import { WORK } from "../lib/work";
 
-export const metadata: Metadata = { title: "App Development" };
-
-const s: Service = {
-  eyebrow: "App Development",
-  title: <>Mobile apps your customers<br />actually <em className="serif it" style={{ color: "var(--accent)", fontWeight: 400 }}>love to use.</em></>,
-  sub: "iOS and Android apps — designed, built and shipped fast, with AI features and your business logic baked right in.",
-  pitch: <>Native-feel apps, shipped quickly.</>,
-  features: [
-    { Icon: Smartphone, h: "iOS & Android", p: "One codebase, both stores — smooth, native-feeling apps your users enjoy." },
-    { Icon: Layers, h: "Cross-platform", p: "Built with a modern cross-platform stack so you ship faster and maintain less." },
-    { Icon: Palette, h: "Design-led", p: "Thoughtful, on-brand UI — not a stretched-out website in an app shell." },
-    { Icon: Sparkles, h: "AI-native", p: "Chat, voice and smart automation built in from the first screen." },
-    { Icon: Plug, h: "Integrated", p: "Payments, notifications, maps and the tools you already run on, wired in." },
-    { Icon: Rocket, h: "Launch-ready", p: "We handle store submission, and keep improving after launch." },
-  ],
-  uses: ["Consumer apps", "Internal tools", "Booking & delivery", "Marketplaces", "Loyalty & rewards", "MVPs"],
-  img: "/app_1.png",
-  imgAlt: "Mobile app development",
+export const metadata: Metadata = {
+  title: "App Development",
+  description:
+    "iOS and Android apps built from one codebase: online stores, dating, banking and finance, food and grocery delivery, bookings — shipped to both stores, with payments, notifications and the release work that follows.",
+  alternates: { canonical: "/app-development" },
 };
 
+/* The app page is built around apps we have actually put on both stores, and the part nobody
+   mentions in a pitch: what happens after launch. A fourth shape again — the shipped apps as
+   phone cards, then the route to the store as a numbered track. */
+const APPS = ["mim", "stranger", "pys"]
+  .map((k) => WORK.find((w) => w.key === k))
+  .filter((w): w is NonNullable<typeof w> => Boolean(w));
+
+const STEPS = [
+  { n: "01", h: "Scope that survives contact", p: "We cut the first release down to the thing people will actually open it for. Everything else becomes version two, written down rather than argued about later." },
+  { n: "02", h: "Design, then a build you can hold", p: "Screens first, then a real build on your own phone inside a few weeks — not a slide deck and an invoice." },
+  { n: "03", h: "One codebase, both stores", p: "React Native, so iOS and Android stay in step and a fix lands on both at once instead of twice." },
+  { n: "04", h: "Through review, onto the stores", p: "Store listings, screenshots, privacy declarations and the review back-and-forth — the part that quietly eats a fortnight if nobody has done it before." },
+  { n: "05", h: "The month after launch", p: "Crash reporting, the first round of real feedback, and the fixes that only ever show up once strangers are using it." },
+];
+
 export default function Page() {
-  return <ServicePage s={s} />;
+  return (
+    <main>
+      <AppHero />
+
+      <section className="sec-light band">
+        <div className="wrap">
+          <span className="eyebrow reveal">Shipped</span>
+          <h2 className="kicker reveal" style={{ marginTop: 18, maxWidth: "18ch" }}>Three products, live on both stores.</h2>
+          <div className="apps">
+            {APPS.map((a) => (
+              <article className="appc reveal" key={a.key}>
+                <div className="appc-shot">
+                  <Image src={a.img} alt={`${a.name} app`} fill sizes="(max-width: 900px) 100vw, 360px" />
+                </div>
+                <div className="appc-meta">
+                  <h3>{a.name}</h3>
+                  <p className="wk-tag">{a.tag}</p>
+                  <p>{a.blurb}</p>
+                  <span className="appc-stores"><Apple size={14} strokeWidth={2} aria-hidden /> iOS <Play size={13} strokeWidth={2} aria-hidden /> Android</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* the route to the store, as a track rather than cards */}
+      <section className="sec-dark band spec-band">
+        <div className="wrap">
+          <span className="eyebrow reveal">How it goes</span>
+          <h2 className="kicker reveal" style={{ marginTop: 18, maxWidth: "19ch", color: "#fff" }}>From idea to the App Store, without the usual year.</h2>
+          <ol className="track">
+            {STEPS.map((s) => (
+              <li className="track-step reveal" key={s.n}>
+                <span className="track-n">{s.n}</span>
+                <div>
+                  <h3>{s.h}</h3>
+                  <p>{s.p}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec-cream band">
+        <div className="wrap">
+          <span className="eyebrow reveal">What comes as standard</span>
+          <h2 className="kicker reveal" style={{ marginTop: 18, maxWidth: "20ch" }}>The parts every app needs and nobody quotes for.</h2>
+          <p className="lead muted-l reveal" style={{ marginTop: 20, maxWidth: "60ch" }}>
+            And because it is built on the same stack as the rest of your business, the app is not
+            an island — it reads and writes the CRM, the ERP and whatever Connect automates.
+          </p>
+
+          <AppAnatomy />
+
+          <div className="work-more" style={{ marginTop: 52 }}>
+            <Link className="btn btn-ghost" href="/work">See all our work <ArrowRight size={17} strokeWidth={2.2} aria-hidden /></Link>
+          </div>
+        </div>
+      </section>
+
+      <FinalCta />
+    </main>
+  );
 }
