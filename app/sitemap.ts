@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://lazyrabbit.in";
 
-// Same routes as the existing indexed site, so nothing drops out of Google.
+// The routes the site already had indexed, so nothing drops out of Google, plus any added since.
+// /voice-agent stays: it is not a page here, it redirects to the call-agent subdomain.
 const routes = [
   "",
   "/voice-agent",
@@ -10,6 +11,7 @@ const routes = [
   "/business-automation",
   "/web-development",
   "/app-development",
+  "/work",
   "/about",
   "/contact",
   "/privacy",
