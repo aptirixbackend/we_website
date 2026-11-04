@@ -120,6 +120,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "LazyRabbit" }],
   creator: "LazyRabbit",
+  // Plain files in public/, not app/icon.png: Next serves file-convention icons as
+  // /icon.png?icon.<hash>.png and the hash moves whenever the image does, while Google asks for a
+  // favicon URL that stays put. callagent.lazyrabbit.in links a bare /logo.png and has its favicon
+  // in Google; this site linked the hashed one and, from the November 2026 re-crawl, had none.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
