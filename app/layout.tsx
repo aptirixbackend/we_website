@@ -6,6 +6,7 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
 import WelcomeBack from "./components/WelcomeBack";
+import { SITE_URL } from "./lib/seo";
 
 // Runs before first paint: "js" means scripts run, "motion" means scroll motion is on (no reduced-motion
 // preference). If the motion layer hasn't started after 4s (blocked or failed script), motion is switched
@@ -13,8 +14,6 @@ import WelcomeBack from "./components/WelcomeBack";
 const MOTION_BOOT = `(function(){var d=document.documentElement;d.classList.add("js");
 if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.classList.add("motion");
 setTimeout(function(){if(!window.__lrMotion){d.classList.remove("motion");d.classList.add("motion-failed")}},4000)})();`;
-
-const SITE_URL = "https://lazyrabbit.in";
 
 // Structured data (JSON-LD) — rendered server-side so search engines and AI answer engines
 // (ChatGPT, Gemini, Perplexity, etc.) can read exactly what LazyRabbit is, where it operates and
@@ -103,7 +102,7 @@ const instrument = Instrument_Serif({
 
 // SEO — kept identical to the existing lazyrabbit.in so current rankings/indexing are preserved.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://lazyrabbit.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "LazyRabbit — AI Automation Agency",
     template: "%s | LazyRabbit",
@@ -124,7 +123,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "https://lazyrabbit.in",
+    url: SITE_URL,
     siteName: "LazyRabbit",
     title: "LazyRabbit — AI Automation Agency",
     description:

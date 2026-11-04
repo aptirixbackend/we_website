@@ -46,6 +46,7 @@
 
 ## FAQ
 - **What does LazyRabbit do?** It builds AI voice agents, AI chatbots, business automation, and web and mobile apps that handle repetitive work, so a team can focus on higher-value tasks.
+- **What can a LazyRabbit AI voice agent do?** It makes and answers phone calls 24/7 — inbound support, outbound sales, lead qualification, appointment booking and follow-ups — and transfers the call to a person on the client's team whenever one is needed.
 - **Which languages do the AI agents speak?** 74 and counting, on calls and in chat — English, Tamil, Hindi, Telugu, Malayalam and Kannada among them, including the half-English most people actually speak.
 - **What happens when the AI can't help?** It transfers the call or chat to a person on the client's team whenever one is needed.
 - **How long does it take to go live?** Usually two to three weeks: a working prototype in the first, then launch on the client's number, website and tools.

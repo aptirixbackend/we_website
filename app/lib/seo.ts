@@ -12,6 +12,11 @@ import type { Metadata } from "next";
  * So the card and the canonical are built from the page's own title, description and path, and
  * the only thing a page has to get right is those three.
  */
+/** The one host every canonical, sitemap entry, robots line, social card and schema id names —
+ *  the layout, robots.ts and sitemap.ts all read it from here. It must be the host Vercel serves
+ *  the site on, not one that redirects to it: in November 2026 lazyrabbit.in 308'd to
+ *  www.lazyrabbit.in while all of these named lazyrabbit.in, so every canonical pointed Google at
+ *  a redirect, and Google's favicon index held nothing for either host. */
 export const SITE_URL = "https://lazyrabbit.in";
 
 /** 1200x630, rendered from the site's own type and gradients — a square logo on a

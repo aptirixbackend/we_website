@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://lazyrabbit.in";
+import { SITE_URL as BASE_URL } from "./lib/seo";
 
 // The routes the site already had indexed, so nothing drops out of Google, plus any added since.
 // /voice-agent stays: it is not a page here, it redirects to the call-agent subdomain.

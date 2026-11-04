@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://lazyrabbit.in";
+import { SITE_URL as BASE_URL } from "./lib/seo";
 
 // AI / answer-engine crawlers we explicitly welcome, so LazyRabbit can surface in ChatGPT,
 // Gemini, Perplexity, Claude and other LLM answers (GEO / AEO) as well as classic search.
