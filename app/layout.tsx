@@ -5,7 +5,6 @@ import SiteMotion from "./components/SiteMotion";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
-import WelcomeBack from "./components/WelcomeBack";
 import { SITE_URL } from "./lib/seo";
 
 // Runs before first paint: "js" means scripts run, "motion" means scroll motion is on (no reduced-motion
@@ -175,7 +174,6 @@ export default function RootLayout({
           <Footer />
         </SiteMotion>
         <Analytics />
-        <WelcomeBack />
       </body>
     </html>
   );
