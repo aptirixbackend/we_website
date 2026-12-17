@@ -18,6 +18,7 @@
 - [App Development](https://lazyrabbit.in/app-development): iOS and Android apps from one React Native codebase, taken through store review and supported after launch.
 
 ## Products we build and run ourselves
+- [Penibo](https://www.penibo.com) — a product and brand of LazyRabbit Technologies Private Limited: an app and website where people in India book local partners for home, beauty, delivery and other everyday services.
 - Lead Rabbit — paste a website, get scored leads: it reads the site, works out the market and competitors, then finds and ranks the businesses worth calling.
 - LazyRabbit CallAgent — calls made and answered both ways, in 74+ languages, qualifying callers and booking appointments into a real calendar.
 - LazyRabbit CRM — leads captured and organised, pipelines managed, follow-ups chased and campaigns sent.

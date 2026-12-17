@@ -13,6 +13,9 @@ export default function Footer() {
               <span>LazyRabbit</span>
             </Link>
             <p>AI voice agents, chatbots and automations that quietly run the busywork, so your team can focus on the work that matters.</p>
+            <p>
+              <a href="https://www.penibo.com" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>Penibo</a> is a product and brand of LazyRabbit Technologies Private Limited.
+            </p>
           </div>
           <div className="foot-col">
             <h3>Services</h3>
